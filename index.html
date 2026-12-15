@@ -6,11 +6,15 @@
 <title>Buquê de rosas</title>
 <style>
 body{margin:0;background:#000;height:100vh;height:100dvh;overflow:hidden;display:grid;place-items:center}
+@keyframes pulsa{50%{opacity:.35}}
+#capa small{display:block;margin-top:5vmin;font-size:4.2vmin;color:#aab4c4;animation:pulsa 1.6s infinite}
 canvas{width:min(100vw,100dvh * 9 / 16);aspect-ratio:9/16;background:#070a10}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<button id="capa" style="position:fixed;inset:0;width:100%;border:0;padding:8vmin;background:#070a10;color:#ff7b9a;font:bold 5.6vmin/1.6 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;z-index:10">Eu tenho uma surpresa 🎁<br>Para alegrar seu dia ✨<small>toque na tela e descubra</small></button>
+
 <script id="src">
 // ===== personalize =====
 const CARTA = 'I love you <3';
@@ -167,6 +171,12 @@ function quadro(agora) {
   requestAnimationFrame(quadro);
 }
 requestAnimationFrame(quadro);
+
+// ===== capa: o toque abre a surpresa e começa a animação do zero =====
+document.getElementById('capa').onclick = () => {
+  document.getElementById('capa').remove();
+  inicio = performance.now();
+};
 </script>
 </body>
 </html>
